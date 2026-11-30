@@ -7,7 +7,7 @@ jobs:
         os: [macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: Homebrew/actions/setup-homebrew@master
+      - uses: Homebrew/actions/setup-homebrew@main
       # shortcut: tests the pushed branch of this tap via brew tap, not PR heads
       - run: brew tap irithell/sonik https://github.com/${{ github.repository }} && git -C "$(brew --repo irithell/sonik)" checkout -q ${{ github.sha }}
       - run: brew install --build-from-source irithell/sonik/sonik
