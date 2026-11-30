@@ -1,0 +1,15 @@
+name: test
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  formula:
+    strategy:
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@master
+      - run: brew tap irithell/sonik "$GITHUB_WORKSPACE" 2>/dev/null || true
+      - uses: actions/checkout@v4
+      - run: brew install --build-from-source ./Formula/sonik.rb
+      - run: brew test ./Formula/sonik.rb
+      - run: brew audit --strict --formula ./Formula/sonik.rb || true
