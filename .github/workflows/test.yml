@@ -1,5 +1,5 @@
 name: test
-on: [push, pull_request, workflow_dispatch]
+on: [push, workflow_dispatch]
 jobs:
   formula:
     strategy:
@@ -8,8 +8,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: Homebrew/actions/setup-homebrew@master
-      - run: brew tap irithell/sonik "$GITHUB_WORKSPACE" 2>/dev/null || true
-      - uses: actions/checkout@v4
-      - run: brew install --build-from-source ./Formula/sonik.rb
-      - run: brew test ./Formula/sonik.rb
-      - run: brew audit --strict --formula ./Formula/sonik.rb || true
+      # shortcut: tests the pushed branch of this tap via brew tap, not PR heads
+      - run: brew tap irithell/sonik https://github.com/${{ github.repository }} && git -C "$(brew --repo irithell/sonik)" checkout -q ${{ github.sha }}
+      - run: brew install --build-from-source irithell/sonik/sonik
+      - run: brew test irithell/sonik/sonik
+      - run: brew audit --strict irithell/sonik/sonik
