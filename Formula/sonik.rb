@@ -10,7 +10,7 @@ class Sonik < Formula
   depends_on "ffmpeg"
 
   def install
-    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=v#{version}"), "./cmd/sonik"
+    system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=v#{version} -X main.updateMode=managed -X main.packageManager=homebrew"), "./cmd/sonik"
   end
 
   test do
