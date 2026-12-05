@@ -1,8 +1,8 @@
 class Sonik < Formula
   desc "Chromaprint acoustic fingerprinting and PCM signal extraction CLI"
   homepage "https://github.com/Irithell/sonik"
-  url "https://github.com/Irithell/sonik/archive/refs/tags/v0.2.4.tar.gz"
-  sha256 "ccfd358e62381f0fac9bb17079894037bde7e5241d333a274bb9168f5ad34a0d"
+  url "https://github.com/Irithell/sonik/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "cc4ed25e2388fcb01e2a8a79d03794700384014e09e17eaa0269f26088ad4681"
   license "MIT"
 
   depends_on "go" => :build
