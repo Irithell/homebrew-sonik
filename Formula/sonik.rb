@@ -11,9 +11,11 @@ class Sonik < Formula
 
   def install
     system "go", "build", *std_go_args(ldflags: "-s -w -X main.version=v#{version} -X main.updateMode=managed -X main.packageManager=homebrew"), "./cmd/sonik"
+    generate_completions_from_executable(bin/"sonik", "completions")
   end
 
   test do
     assert_match "v#{version}", shell_output("#{bin}/sonik version")
+    assert_match "complete", shell_output("#{bin}/sonik completions bash")
   end
 end
